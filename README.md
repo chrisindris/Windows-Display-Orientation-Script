@@ -15,8 +15,23 @@ Works with multiple monitors and all display orientation modes (landscape, lands
 
 
 
-### usage examples (as commands or as shortcuts) :
+### usage examples :
 
+#### Interactive Mode (NEW!) :
+Click on any display, then use keyboard shortcuts to rotate:
+
+`powershell.exe -ExecutionPolicy Bypass -File "C:\PATH\windows-display-orientation-script.ps1"`
+
+1. Run the script without arguments to enter interactive mode
+2. Click anywhere on the display you want to rotate (a message will confirm selection)
+3. Press **Ctrl+Shift+Alt+Arrow** keys to rotate:
+   - **Ctrl+Shift+Alt+Up** = 0° (landscape/default)
+   - **Ctrl+Shift+Alt+Right** = 90° (portrait inverted/clockwise)
+   - **Ctrl+Shift+Alt+Down** = 180° (landscape inverted)
+   - **Ctrl+Shift+Alt+Left** = 270° (portrait/counter-clockwise)
+4. Press Ctrl+C to exit interactive mode
+
+#### Command-line Mode :
 switch second screen to portrait mode (rotate counter clockwise) :
 
 `powershell.exe -ExecutionPolicy Bypass -File "C:\PATH\windows-display-orientation-script.ps1" 1 270`
@@ -34,7 +49,7 @@ reset all screens to default landscape mode :
 `powershell.exe -ExecutionPolicy Bypass -File "C:\PATH\windows-display-orientation-script.ps1"`
 
 
-### needs 2 arguments! :
+### Command-line arguments (when using command-line mode) :
 - argument 1 : display id (0: first main screen, 1: second screen, 2: third etc.)
 - argument 2 : rotation (0: default landscape, 90: portrait inverted, 180: landscape inverted, 270: portrait) 
 
@@ -43,7 +58,7 @@ so :
 - `... windows-display-orientation-script.ps1" 0 270` means first primary display, 90 degrees ccw to vertical
 - `... windows-display-orientation-script.ps1" 1 90`  means second display, 90 degrees cw to vertical inverted
 
-running script without arguments resets all displays to default landscape orientation
+running script without arguments enters interactive mode (or resets all displays if run with invalid arguments)
 
 
 ### notes :
